@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card p-4 shadow-lg">
+                <h2 class="text-center mb-4"><i class="fas fa-robot text-primary me-2"></i>Get AI Recommendations</h2>
+                <form action="{{ url_for('recommend') }}" method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Total Budget (₹)</label>
+                            <input type="number" name="budget" class="form-control" placeholder="e.g. 20000" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Number of Travelers</label>
+                            <input type="number" name="travelers" class="form-control" placeholder="e.g. 2" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Travel Category</label>
+                            <select name="category" class="form-select">
+                                <option value="Any">Any</option>
+                                <option value="Beach">Beach</option>
+                                <option value="Hill Station">Hill Station</option>
+                                <option value="Adventure">Adventure</option>
+                                <option value="Historical">Historical</option>
+                                <option value="Religious">Religious</option>
+                                <option value="Wildlife">Wildlife</option>
+                                <option value="Family Trip">Family Trip</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Trip Duration (Days)</label>
+                            <input type="number" name="duration" class="form-control" placeholder="e.g. 5" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Preferred Season</label>
+                            <select name="season" class="form-select">
+                                <option value="Any">Any</option>
+                                <option value="Summer">Summer</option>
+                                <option value="Winter">Winter</option>
+                                <option value="Monsoon">Monsoon</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Preferred State (Optional)</label>
+                            <input type="text" name="state" class="form-control" placeholder="e.g. Kerala">
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg px-5">Get AI Recommendations</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="list-group">
+                <a href="#destinations" class="list-group-item list-group-item-action active" data-bs-toggle="list">Manage Destinations</a>
+                <a href="#users" class="list-group-item list-group-item-action" data-bs-toggle="list">View Users</a>
+                <a href="#stats" class="list-group-item list-group-item-action" data-bs-toggle="list">System Stats</a>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="destinations">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3>Destinations ({{ destinations|length }})</h3>
+                        <button class="btn btn-success btn-sm"><i class="fas fa-plus me-1"></i> Add New</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-striped">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>State</th>
+                                    <th>Category</th>
+                                    <th>Budget</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for d in destinations %}
+                                <tr>
+                                    <td>{{ d.id }}</td>
+                                    <td>{{ d.place_name }}</td>
+                                    <td>{{ d.state }}</td>
+                                    <td>{{ d.category }}</td>
+                                    <td>₹{{ d.budget }}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-link text-primary"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-sm btn-link text-danger"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="users">
+                    <h3>Registered Users</h3>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Joined</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for u in users %}
+                                <tr>
+                                    <td>{{ u.id }}</td>
+                                    <td>{{ u.full_name }}</td>
+                                    <td>{{ u.email }}</td>
+                                    <td>{{ u.created_at.strftime('%Y-%m-%d') }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="stats">
+                    <h3>System Statistics</h3>
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <div class="card bg-primary text-white text-center p-3">
+                                <h2>{{ users|length }}</h2>
+                                <p>Total Users</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-success text-white text-center p-3">
+                                <h2>{{ destinations|length }}</h2>
+                                <p>Total Destinations</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-info text-white text-center p-3">
+                                <h2>98%</h2>
+                                <p>AI Accuracy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

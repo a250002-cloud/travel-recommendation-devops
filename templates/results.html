@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>AI Recommendations For You</h2>
+        <a href="{{ url_for('recommend') }}" class="btn btn-outline-secondary">Modify Search</a>
+    </div>
+
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle me-2"></i> Showing top results based on Budget: ₹{{ prefs.budget }}, Category: {{ prefs.category }}, Duration: {{ prefs.duration }} days.
+    </div>
+
+    <div class="row g-4">
+        {% for rec in recommendations %}
+        <div class="col-md-12">
+            <div class="card overflow-hidden">
+                <div class="row g-0">
+                    <div class="col-md-4">
+                        <img src="{{ rec.image_url }}" class="img-fluid h-100" alt="{{ rec.place_name }}" style="object-fit: cover; min-height: 250px;">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <h4 class="card-title text-primary">{{ rec.place_name }}</h4>
+                                <div class="text-end">
+                                    <span class="badge bg-primary p-2">Match: {{ (rec.final_score * 100)|round(1) }}%</span>
+                                    <div class="text-muted small mt-1">AI Score: {{ rec.similarity_score|round(2) }}</div>
+                                </div>
+                            </div>
+                            <p class="text-muted"><i class="fas fa-map-marker-alt me-1"></i> {{ rec.state }} | {{ rec.category }}</p>
+                            <p class="card-text">{{ rec.description }}</p>
+                            
+                            <div class="row mt-3">
+                                <div class="col-md-3">
+                                    <small class="text-muted d-block">Budget</small>
+                                    <strong>₹{{ rec.budget }}</strong>
+                                </div>
+                                <div class="col-md-3">
+                                    <small class="text-muted d-block">Duration</small>
+                                    <strong>{{ rec.duration }} Days</strong>
+                                </div>
+                                <div class="col-md-3">
+                                    <small class="text-muted d-block">Rating</small>
+                                    <strong>{{ rec.rating }} <i class="fas fa-star text-warning"></i></strong>
+                                </div>
+                                <div class="col-md-3 text-end">
+                                   <a href="#" class="btn btn-outline-danger btn-sm me-2">
+    <i class="far fa-heart"></i> Save
+</a>
+
+<a href="#" class="btn btn-primary btn-sm">
+    Details
+</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

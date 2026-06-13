@@ -28,16 +28,16 @@ pipeline {
     }
 
     post {
+        always {
+            echo 'Pipeline finished'
+        }
+
         success {
             echo 'Deployment successful'
         }
 
         failure {
             echo 'Pipeline failed'
-        }
-
-        always {
-            echo 'Pipeline finished'
         }
     }
 }

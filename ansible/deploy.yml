@@ -2,14 +2,8 @@
 - hosts: webserver
   tasks:
 
-    - name: Stop old container
+    - name: Stop old container if running
       shell: docker rm -f travel-container || true
-
-    - name: Remove old image
-      shell: docker rmi travelapp || true
-
-    - name: Build Docker Image
-      shell: docker build -t travelapp .
 
     - name: Run Docker Container
       shell: docker run -d -p 5000:5000 --name travel-container travelapp

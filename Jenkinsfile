@@ -22,7 +22,7 @@ pipeline {
 
         stage('Deploy Using Ansible') {
             steps {
-                bat "wsl ansible-playbook ansible/deploy.yml -i ansible/inventory.ini"
+                bat "wsl -d Ubuntu ansible-playbook ansible/deploy.yml -i ansible/inventory.ini"
             }
         }
     }
